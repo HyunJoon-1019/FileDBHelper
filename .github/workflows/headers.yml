@@ -1,0 +1,39 @@
+name: Headers
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  self-containment:
+    name: Header self-containment (C / C++)
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Compile every public header on its own
+        run: |
+          set -u
+          fail=0
+          total=0
+          for h in $(find include -name '*.h' | sort); do
+            # 같은 헤더를 두 번 포함해 include guard까지 함께 검증
+            printf '#include "%s"\n#include "%s"\nint main(void){return 0;}\n' "$h" "$h" > tu.c
+            cp tu.c tu.cpp
+            for spec in "gcc -std=c11 tu.c" "g++ -std=c++17 tu.cpp"; do
+              total=$((total+1))
+              if $spec -I. -Iinclude -Wall -Wextra -fsyntax-only 2> err.log; then
+                echo "  ok    [${spec%% *}] $h"
+              else
+                echo "  FAIL  [${spec%% *}] $h"
+                sed 's/^/          /' err.log
+                fail=1
+              fi
+            done
+          done
+          rm -f tu.c tu.cpp err.log
+          echo "---"
+          echo "검사한 조합: $total"
+          exit $fail
