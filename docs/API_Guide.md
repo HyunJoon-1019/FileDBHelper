@@ -19,7 +19,7 @@ FileDBHelper은 DuckDB를 백엔드로 사용하는 고성능 Parquet 라이브�
 8. [에러 처리](#8-에러-처리)
 9. [파일 유틸리티](#9-파일-유틸리티)
 10. [전체 API 목록](#10-전체-api-목록-19개)
-11. [FileDBHelper vs Apache Arrow](#11-filedbhelper-vs-apache-arrow)
+11. [백엔드 비교: Arrow vs DuckDB](#11-백엔드-비교-arrow-vs-duckdb)
 
 ---
 
@@ -150,7 +150,7 @@ cell.isNull = FDB_TRUE;   // 이 셀은 SQL NULL로 기록됨
 
 ---
 
-## 4. 읽기 (Reader) -- 스트리밍
+## 4. 읽기 (Reader) — 스트리밍
 
 **v2.0부터 Reader는 DuckDB 스트리밍 API를 사용합니다.**  
 `duckdb_pending_prepared_streaming` + `duckdb_stream_fetch_chunk` 방식으로  
@@ -429,7 +429,7 @@ for (int i = 0; i < count; i++) {
 
 ---
 
-## 11. FileDBHelper vs FileDBHelper
+## 11. 백엔드 비교: Arrow vs DuckDB
 
 | 항목 | FileDBHelper (Arrow) | FileDBHelper (DuckDB) |
 |---|---|---|
