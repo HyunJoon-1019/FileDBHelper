@@ -1,6 +1,7 @@
 # FileDBHelper
 
 [![Headers](https://github.com/HyunJoon-1019/FileDBHelper/actions/workflows/headers.yml/badge.svg)](https://github.com/HyunJoon-1019/FileDBHelper/actions/workflows/headers.yml)
+[![Docs](https://github.com/HyunJoon-1019/FileDBHelper/actions/workflows/docs.yml/badge.svg)](https://github.com/HyunJoon-1019/FileDBHelper/actions/workflows/docs.yml)
 
 > **포트폴리오 공개 저장소** — 공개 API 헤더, 문서, 테스트, 샘플만 포함합니다.
 > 구현부(`src/`)는 공개하지 않으므로 이 저장소만으로는 빌드되지 않습니다.
